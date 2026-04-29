@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}Medical Data Management{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <header>
+        <div class="header-inner">
+            <h1>Medical Data Management System</h1>
+            <nav>
+                {% if session.get('user') %}
+                    <a class="nav-btn" href="{{ url_for('dashboard') }}">Dashboard</a>
+                    <a class="nav-btn" href="{{ url_for('logout') }}">Logout</a>
+                {% else %}
+                    <a class="nav-btn" href="{{ url_for('login') }}">Login</a>
+                    <a class="nav-btn" href="{{ url_for('register') }}">Register</a>
+                {% endif %}
+            </nav>
+        </div>
+    </header>
+    <main>
+        {% with messages = get_flashed_messages() %}
+          {% if messages %}
+            <ul class="flashes">
+              {% for message in messages %}
+                <li>{{ message }}</li>
+              {% endfor %}
+            </ul>
+          {% endif %}
+        {% endwith %}
+        <div class="container">
+        <div class="card">
+        {% block content %}{% endblock %}
+        </div>
+        </div>
+    </main>
+</body>
+</html>
