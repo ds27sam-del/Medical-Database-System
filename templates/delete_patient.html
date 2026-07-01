@@ -1,14 +1,28 @@
 {% extends "base.html" %}
-{% block title %}Delete Patient{% endblock %}
+{% block title %}Discharge Patient | Aether Medical{% endblock %}
 {% block content %}
-<h2>Delete Patient</h2>
+<h2>Discharge Patient</h2>
+
+<div class="flashes" style="margin-bottom: 2rem;">
+    <li style="background: rgba(255, 82, 82, 0.1); border-color: var(--color-danger); color: var(--color-danger); box-shadow: 0 0 15px rgba(255, 82, 82, 0.15);">
+        <i class="bx bx-error-alt" style="font-size: 1.5rem;"></i>
+        <strong>WARNING:</strong> This action will permanently delete the selected patient record from the database. This operation cannot be reverted.
+    </li>
+</div>
+
 <form method="post">
-    <label>Patient:</label>
-    <select name="patient_id">
-        {% for patient in patients %}
-        <option value="{{ patient.patient_id }}">{{ patient.name }} (ID: {{ patient.patient_id }})</option>
-        {% endfor %}
-    </select><br>
-    <button type="submit" class="button">Delete</button>
+    <div class="form-group">
+        <label for="patient_id">Select Patient to Discharge:</label>
+        <select name="patient_id" id="patient_id" required>
+            <option value="" disabled selected>-- Select Patient Record --</option>
+            {% for patient in patients %}
+            <option value="{{ patient.patient_id }}">{{ patient.name }} (Case ID: #{{ patient.patient_id }} | Diagnosis: {{ patient.diagnosis }})</option>
+            {% endfor %}
+        </select>
+    </div>
+    
+    <div class="form-actions" style="margin-top: 2rem;">
+        <button type="submit" class="btn-danger"><i class="bx bx-trash"></i> Discharge & Delete Record</button>
+    </div>
 </form>
 {% endblock %}

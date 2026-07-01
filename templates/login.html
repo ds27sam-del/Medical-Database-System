@@ -1,22 +1,33 @@
 {% extends "base.html" %}
-{% block title %}Login{% endblock %}
+{% block title %}Login | Aether Medical{% endblock %}
 {% block content %}
-<h2>Login</h2>
+<h2>System Authentication</h2>
+<p style="color: var(--text-secondary); margin-bottom: 1.5rem; font-size: 0.9rem;">
+    Access the Aether medical database workspace by authenticating below.
+</p>
+
 <form method="post">
     <div class="form-group">
-        <label>Username:</label>
-        <input type="text" name="username" required>
+        <label for="username">Username:</label>
+        <input type="text" name="username" id="username" placeholder="Enter username..." required>
     </div>
     <div class="form-group">
-        <label>Password:</label>
-        <input type="password" name="password" required>
+        <label for="password">Security Password:</label>
+        <input type="password" name="password" id="password" placeholder="Enter password..." required>
     </div>
+    
+    {% if error %}
+        <div style="color: var(--color-danger); background: var(--color-danger-bg); border: 1px solid rgba(255, 82, 82, 0.2); padding: 0.8rem; border-radius: var(--radius-sm); margin-bottom: 1.5rem; font-size: 0.9rem; display: flex; align-items: center; gap: 0.5rem;">
+            <i class="bx bx-error-circle"></i> {{ error }}
+        </div>
+    {% endif %}
+
     <div class="form-actions">
-        <button type="submit" class="btn-primary">Login</button>
+        <button type="submit" class="btn-primary" style="width: 100%;"><i class="bx bx-lock-open-alt"></i> Authenticate Credentials</button>
     </div>
 </form>
-<p>Don't have an account? <a href="{{ url_for('register') }}">Register here</a></p>
-{% if error %}
-    <p style="color:red;">{{ error }}</p>
-{% endif %}
+
+<p style="margin-top: 1.5rem; text-align: center; color: var(--text-secondary); font-size: 0.9rem;">
+    First-time clinician? <a href="{{ url_for('register') }}" style="color: var(--color-accent); text-decoration: none; font-weight: 500;">Register new account</a>
+</p>
 {% endblock %}

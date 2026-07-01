@@ -1,16 +1,44 @@
 {% extends "base.html" %}
-{% block title %}Analyze Diagnosis{% endblock %}
+{% block title %}Diagnosis Analysis | Aether Medical{% endblock %}
 {% block content %}
-<h2>Diagnosis Count</h2>
-<div class="table-wrapper card">
-<table>
-    <tr><th>Diagnosis</th><th>Count</th></tr>
-    {% for diagnosis, count in results %}
-    <tr>
-        <td>{{ diagnosis }}</td>
-        <td>{{ count }}</td>
-    </tr>
-    {% endfor %}
-</table>
+<h2>Diagnosis Distribution</h2>
+
+<div class="analysis-container">
+    <!-- Visual Bar Chart -->
+    <div class="chart-bar-container">
+        {% set max_count = results[0][1] if results else 1 %}
+        {% for diagnosis, count in results %}
+            {% set pct = (count / max_count) * 100 %}
+            <div class="chart-bar-item">
+                <div class="chart-bar-info">
+                    <span class="chart-bar-name"><i class="bx bx-certification" style="color: var(--color-accent); margin-right: 0.25rem;"></i> {{ diagnosis }}</span>
+                    <span class="chart-bar-count">{{ count }} Case{{ 's' if count > 1 else '' }}</span>
+                </div>
+                <div class="chart-bar-track">
+                    <div class="chart-bar-fill" style="width: {{ pct }}%;"></div>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+
+    <!-- Data Table View -->
+    <div class="table-wrapper" style="margin-top: 2rem;">
+        <table>
+            <thead>
+                <tr>
+                    <th>Diagnosis Classification</th>
+                    <th>Reported Cases</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for diagnosis, count in results %}
+                <tr>
+                    <td><strong>{{ diagnosis }}</strong></td>
+                    <td style="color: var(--color-accent); font-weight: 600;">{{ count }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
 </div>
 {% endblock %}

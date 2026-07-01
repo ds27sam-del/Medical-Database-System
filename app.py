@@ -48,7 +48,15 @@ def logout():
 def dashboard():
     if 'user' not in session:
         return redirect(url_for('login'))
-    return render_template('dashboard.html')
+    db = create_db()
+    total_patients = len(fetch_all_patients(db))
+    avg_age = analyze_patient_age(db)
+    unique_diagnoses = len(analyze_diagnosis_count(db))
+    db.close()
+    return render_template('dashboard.html', 
+                           total_patients=total_patients, 
+                           avg_age=avg_age, 
+                           unique_diagnoses=unique_diagnoses)
 
 @app.route('/add_patient', methods=['GET', 'POST'])
 def add_patient():

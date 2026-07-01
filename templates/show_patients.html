@@ -1,23 +1,61 @@
 {% extends "base.html" %}
-{% block title %}All Patients{% endblock %}
+{% block title %}All Patients | Aether Medical{% endblock %}
 {% block content %}
-<h2>All Patients</h2>
-<div class="table-wrapper card">
-<table>
-    <tr>
-        <th>ID</th><th>Name</th><th>Age</th><th>Gender</th><th>Diagnosis</th><th>Treatment</th><th>Admission Date</th>
-    </tr>
-    {% for patient in patients %}
-    <tr>
-        <td>{{ patient.patient_id }}</td>
-        <td>{{ patient.name }}</td>
-        <td>{{ patient.age }}</td>
-        <td>{{ patient.gender }}</td>
-        <td>{{ patient.diagnosis }}</td>
-        <td>{{ patient.treatment }}</td>
-        <td>{{ patient.admission_date }}</td>
-    </tr>
-    {% endfor %}
-</table>
+<h2>All Patients Database</h2>
+
+<!-- Live search box -->
+<div class="search-container">
+    <div class="search-input-wrapper">
+        <i class="bx bx-search"></i>
+        <input type="text" id="patientSearch" placeholder="Search by name, ID, diagnosis, treatment, gender..." onkeyup="filterPatients()">
+    </div>
 </div>
+
+<div class="table-wrapper">
+    <table>
+        <thead>
+            <tr class="header-row">
+                <th>ID</th>
+                <th>Name</th>
+                <th>Age</th>
+                <th>Gender</th>
+                <th>Diagnosis</th>
+                <th>Treatment</th>
+                <th>Admission Date</th>
+            </tr>
+        </thead>
+        <tbody id="patientTableBody">
+            {% for patient in patients %}
+            <tr>
+                <td><strong>#{{ patient.patient_id }}</strong></td>
+                <td style="color: var(--color-accent); font-weight: 500;">{{ patient.name }}</td>
+                <td>{{ patient.age }}</td>
+                <td>
+                    {% if patient.gender|lower == 'male' %}
+                        <span class="badge badge-gender-male"><i class="bx bx-male-sign"></i> Male</span>
+                    {% elif patient.gender|lower == 'female' %}
+                        <span class="badge badge-gender-female"><i class="bx bx-female-sign"></i> Female</span>
+                    {% else %}
+                        <span class="badge badge-gender-other"><i class="bx bx-infinite"></i> {{ patient.gender }}</span>
+                    {% endif %}
+                </td>
+                <td><span style="font-weight: 500;">{{ patient.diagnosis }}</span></td>
+                <td style="color: var(--text-secondary); font-size: 0.9rem;">{{ patient.treatment }}</td>
+                <td style="color: var(--text-muted); font-size: 0.85rem;">{{ patient.admission_date }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<script>
+function filterPatients() {
+    const query = document.getElementById('patientSearch').value.toLowerCase();
+    const rows = document.querySelectorAll('#patientTableBody tr');
+    rows.forEach(row => {
+        const text = row.innerText.toLowerCase();
+        row.style.display = text.includes(query) ? '' : 'none';
+    });
+}
+</script>
 {% endblock %}

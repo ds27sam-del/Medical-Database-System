@@ -1,6 +1,15 @@
 {% extends "base.html" %}
-{% block title %}Analyze Age{% endblock %}
+{% block title %}Age Analysis | Aether Medical{% endblock %}
 {% block content %}
-<h2>Average Age of Patients</h2>
-<p>The average age of patients is: <strong>{{ avg_age|round(2) }}</strong></p>
+<h2>Patient Age Demographics</h2>
+
+<div class="average-age-display">
+    <div class="average-age-circle">
+        <span class="average-age-value">{{ avg_age|round(1) }}</span>
+        <span class="average-age-label">Years</span>
+    </div>
+    <p style="color: var(--text-secondary); font-size: 1.05rem; margin-top: 1.5rem;">
+        The average age of registered clinical patients is computed as <strong>{{ avg_age|round(2) }} years</strong>.
+    </p>
+</div>
 {% endblock %}

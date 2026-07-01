@@ -1,14 +1,77 @@
-<!-- filepath: e:\Web Development\templates\dashboard.html -->
 {% extends "base.html" %}
-{% block title %}Dashboard{% endblock %}
+{% block title %}Dashboard | Aether Medical{% endblock %}
 {% block content %}
 <h2>Welcome, {{ session['user'] }}</h2>
-<ul class="dashboard-links">
-    <li><a href="{{ url_for('add_patient') }}">Add New Patient</a></li>
-    <li><a href="{{ url_for('show_patients') }}">Show All Patients</a></li>
-    <li><a href="{{ url_for('update_diagnosis') }}">Update Diagnosis</a></li>
-    <li><a href="{{ url_for('delete_patient_route') }}">Delete Patient</a></li>
-    <li><a href="{{ url_for('analyze_age') }}">Analyze Patient Age</a></li>
-    <li><a href="{{ url_for('analyze_diagnosis') }}">Analyze Diagnosis Count</a></li>
-</ul>
+
+<!-- KPI Statistics Grid -->
+<div class="dashboard-grid">
+    <div class="stat-card">
+        <div class="stat-icon">
+            <i class="bx bx-user"></i>
+        </div>
+        <div class="stat-info">
+            <h3>Total Patients</h3>
+            <p>{{ total_patients }}</p>
+        </div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon">
+            <i class="bx bx-run"></i>
+        </div>
+        <div class="stat-info">
+            <h3>Average Age</h3>
+            <p>{{ "%.1f"|format(avg_age) }}</p>
+        </div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon">
+            <i class="bx bx-pulse"></i>
+        </div>
+        <div class="stat-info">
+            <h3>Diagnoses Tracked</h3>
+            <p>{{ unique_diagnoses }}</p>
+        </div>
+    </div>
+</div>
+
+<h3 style="margin: 2rem 0 1rem 0; font-family: var(--font-heading); font-size: 1.3rem;">Quick Access Controls</h3>
+
+<!-- Navigation Action Grid -->
+<div class="action-grid">
+    <a href="{{ url_for('add_patient') }}" class="action-card">
+        <i class="bx bx-user-plus"></i>
+        <h3>Add Patient</h3>
+        <p>Register a new clinical patient record</p>
+    </a>
+    
+    <a href="{{ url_for('show_patients') }}" class="action-card">
+        <i class="bx bx-list-ul"></i>
+        <h3>All Patients</h3>
+        <p>View and search active clinical database</p>
+    </a>
+    
+    <a href="{{ url_for('update_diagnosis') }}" class="action-card">
+        <i class="bx bx-edit"></i>
+        <h3>Update Diagnosis</h3>
+        <p>Modify diagnosis of existing patient</p>
+    </a>
+    
+    <a href="{{ url_for('delete_patient_route') }}" class="action-card">
+        <i class="bx bx-trash"></i>
+        <h3>Delete Patient</h3>
+        <p>Remove patient records from system</p>
+    </a>
+    
+    <a href="{{ url_for('analyze_age') }}" class="action-card">
+        <i class="bx bx-trending-up"></i>
+        <h3>Age Demographics</h3>
+        <p>Run statistic analysis on patient age</p>
+    </a>
+    
+    <a href="{{ url_for('analyze_diagnosis') }}" class="action-card">
+        <i class="bx bx-pie-chart-alt-2"></i>
+        <h3>Diagnosis Trends</h3>
+        <p>View counts of diagnostic records</p>
+    </a>
+</div>
 {% endblock %}

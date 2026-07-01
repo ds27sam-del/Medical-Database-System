@@ -2,20 +2,23 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>{% block title %}Medical Data Management{% endblock %}</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Aether Medical Database{% endblock %}</title>
+    <!-- Boxicons CDN for premium icons -->
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
     <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
 </head>
 <body>
     <header>
         <div class="header-inner">
-            <h1>Medical Data Management System</h1>
+            <h1><i class="bx bx-pulse"></i> Aether Medical</h1>
             <nav>
                 {% if session.get('user') %}
-                    <a class="nav-btn" href="{{ url_for('dashboard') }}">Dashboard</a>
-                    <a class="nav-btn" href="{{ url_for('logout') }}">Logout</a>
+                    <a class="nav-btn" href="{{ url_for('dashboard') }}"><i class="bx bxs-dashboard"></i> Dashboard</a>
+                    <a class="nav-btn" href="{{ url_for('logout') }}"><i class="bx bx-log-out"></i> Logout</a>
                 {% else %}
-                    <a class="nav-btn" href="{{ url_for('login') }}">Login</a>
-                    <a class="nav-btn" href="{{ url_for('register') }}">Register</a>
+                    <a class="nav-btn" href="{{ url_for('login') }}"><i class="bx bx-log-in"></i> Login</a>
+                    <a class="nav-btn" href="{{ url_for('register') }}"><i class="bx bx-user-plus"></i> Register</a>
                 {% endif %}
             </nav>
         </div>
@@ -25,15 +28,15 @@
           {% if messages %}
             <ul class="flashes">
               {% for message in messages %}
-                <li>{{ message }}</li>
+                <li><i class="bx bx-info-circle"></i> {{ message }}</li>
               {% endfor %}
             </ul>
           {% endif %}
         {% endwith %}
         <div class="container">
-        <div class="card">
-        {% block content %}{% endblock %}
-        </div>
+            <div class="card">
+                {% block content %}{% endblock %}
+            </div>
         </div>
     </main>
 </body>

@@ -1,18 +1,40 @@
 {% extends "base.html" %}
-{% block title %}Add Patient{% endblock %}
+{% block title %}Add Patient | Aether Medical{% endblock %}
 {% block content %}
-<h2>Add New Patient</h2>
+<h2>Register New Patient</h2>
 <form method="post">
-    <label>Name:</label>
-    <input type="text" name="name" required><br>
-    <label>Age:</label>
-    <input type="number" name="age" required><br>
-    <label>Gender:</label>
-    <input type="text" name="gender" required><br>
-    <label>Diagnosis:</label>
-    <input type="text" name="diagnosis" required><br>
-    <label>Treatment:</label>
-    <input type="text" name="treatment" required><br>
-    <button type="submit" class="button">Add Patient</button>
+    <div class="form-group">
+        <label for="name">Patient Name:</label>
+        <input type="text" name="name" id="name" placeholder="e.g. Alexander Fleming" required>
+    </div>
+    
+    <div class="form-group">
+        <label for="age">Age (Years):</label>
+        <input type="number" name="age" id="age" min="0" max="150" placeholder="e.g. 45" required>
+    </div>
+    
+    <div class="form-group">
+        <label for="gender">Gender Profile:</label>
+        <select name="gender" id="gender" required>
+            <option value="" disabled selected>-- Select Patient Gender --</option>
+            <option value="Male">Male</option>
+            <option value="Female">Female</option>
+            <option value="Other">Other</option>
+        </select>
+    </div>
+    
+    <div class="form-group">
+        <label for="diagnosis">Primary Diagnosis:</label>
+        <input type="text" name="diagnosis" id="diagnosis" placeholder="e.g. Hypertension, Diabetes Type 2" required>
+    </div>
+    
+    <div class="form-group">
+        <label for="treatment">Prescribed Treatment Plan:</label>
+        <textarea name="treatment" id="treatment" rows="3" placeholder="e.g. Lisinopril 10mg daily, low-sodium nutrition plan..." required></textarea>
+    </div>
+    
+    <div class="form-actions" style="margin-top: 2rem;">
+        <button type="submit" class="btn-primary"><i class="bx bx-plus-circle"></i> Add Patient Record</button>
+    </div>
 </form>
 {% endblock %}

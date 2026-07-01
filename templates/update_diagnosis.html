@@ -1,27 +1,27 @@
 {% extends "base.html" %}
-{% block title %}Update Diagnosis{% endblock %}
+{% block title %}Update Diagnosis | Aether Medical{% endblock %}
 
 {% block content %}
-<h2>Update Diagnosis</h2>
+<h2>Update Diagnosis Record</h2>
 
 <form method="post">
     <div class="form-group">
-        <label for="patient_id">Select Patient:</label>
+        <label for="patient_id">Select Clinical Case:</label>
         <select name="patient_id" id="patient_id" required>
-            <option value="" disabled selected>-- Choose a Patient --</option>
+            <option value="" disabled selected>-- Choose a Patient Record --</option>
             {% for patient in patients %}
-            <option value="{{ patient.patient_id }}">{{ patient.name }} (ID: {{ patient.patient_id }})</option>
+            <option value="{{ patient.patient_id }}">{{ patient.name }} (Case ID: #{{ patient.patient_id }} | Current: {{ patient.diagnosis }})</option>
             {% endfor %}
         </select>
     </div>
     
     <div class="form-group">
-        <label for="new_diagnosis">New Diagnosis:</label>
-        <input type="text" name="new_diagnosis" id="new_diagnosis" placeholder="Enter updated diagnosis..." required>
+        <label for="new_diagnosis">Updated Diagnosis:</label>
+        <input type="text" name="new_diagnosis" id="new_diagnosis" placeholder="e.g. Hypertension Controlled, Chronic Stable CAD" required>
     </div>
 
-    <div class="form-actions">
-        <button type="submit" class="btn-primary">Update Record</button>
+    <div class="form-actions" style="margin-top: 2rem;">
+        <button type="submit" class="btn-primary"><i class="bx bx-save"></i> Update Clinical Record</button>
     </div>
 </form>
 {% endblock %}
